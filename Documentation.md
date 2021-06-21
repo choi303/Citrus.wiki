@@ -22,3 +22,15 @@ You can reach all virtual key codes on [microsoft site](https://docs.microsoft.c
 
 # Graphics
 All objects and UI render in [graphics](https://github.com/choi303/Citrus/blob/main/Citrus/Graphics.cpp) class. Also pipeline initialize and adapter reader works in [graphics](https://github.com/choi303/Citrus/blob/main/Citrus/Graphics.cpp) class.
+```c++
+bool Graphics::SceneGraph()
+{
+	pContext->OMSetDepthStencilState(pDepthState.Get(), 0);
+	pCPU.Frame();
+	pPointLight.Draw(cam3D);
+	pPointLight.BindCB();
+	pObject.Draw(cam3D);
+	pSkyBox.Draw(cam3D);
+	return true;
+}
+```
