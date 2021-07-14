@@ -1,3 +1,6 @@
+## Diagram
+<a href="https://ibb.co/FYRw6mN"><img src="https://i.ibb.co/NNcjxtQ/Screenshot-1.png" alt="Screenshot-1" border="0"></a>
+
 # Inputs
 As you can see in the [diagram](https://miro.com/app/board/o9J_lXORBkk=/), input can be found on update function of app class. You can change the inputs to whatever you want just change the char characters on update function.
 ```c++
@@ -21,7 +24,7 @@ You can reach all virtual key codes on [microsoft site](https://docs.microsoft.c
 - 'Escape' for quit.
 
 # Graphics
-All objects and UI render in [graphics](https://github.com/choi303/Citrus/blob/main/Citrus/Graphics.cpp) class. Also pipeline initialize and adapter reader works in [graphics](https://github.com/choi303/Citrus/blob/main/Citrus/Graphics.cpp) class.
+All objects rendering in [graphics](https://github.com/choi303/Citrus/blob/main/Citrus/Graphics.cpp) class. Also pipeline initialize and adapter reader works in [graphics](https://github.com/choi303/Citrus/blob/main/Citrus/Graphics.cpp) class. You can also check that on [diagram](https://miro.com/app/board/o9J_lXORBkk=/)
 ```c++
 bool Graphics::SceneGraph()
 {
@@ -33,4 +36,36 @@ bool Graphics::SceneGraph()
 	pSkyBox.Draw(cam3D);
 	return true;
 }
+```
+# User Interface
+All user interface settings stroes in [UI](https://github.com/choi303/Citrus/blob/main/Citrus/UI.cpp) class. You can edit user interface settings in here. You can also check that on [diagram](https://miro.com/app/board/o9J_lXORBkk=/)
+```c++
+void UI::ToolBar(bool* gridMapEnabled, bool* 
+    wireframeEnabled, bool* fogEnabled,
+    bool* depthBufferEnabled, bool* blurEnabled, bool* msaaEnabled, App* app)
+{
+    if (ImGui::BeginMainMenuBar())
+    {
+        if (ImGui::BeginMenu("Editor"))
+        {
+            if (ImGui::MenuItem("Grid Map"))
+            {
+                if(*gridMapEnabled)
+                {
+                    *gridMapEnabled = false;
+                }
+                else
+                {
+                    *gridMapEnabled = true;
+                }
+            }
+        }
+    }
+}
+```
+User interface functions called from [App](https://github.com/choi303/Citrus/blob/main/Citrus/App.cpp) class.
+```c++
+	//toolbar creation
+	UI::ToolBar(GridMap::getRender(), GameObject::GetWireframeEnabled(), GameObject::GetFogEnabled(), GameObject::GetDepthBufferEnabled(), 
+        GameObject::GetBlurEnabled(), &gfx.msaaEnabled, this);
 ```
