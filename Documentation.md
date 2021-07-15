@@ -1,5 +1,5 @@
 ## Diagram
-<a href="https://ibb.co/FYRw6mN"><img src="https://i.ibb.co/NNcjxtQ/Screenshot-1.png" alt="Screenshot-1" border="0"></a>
+<a href="https://ibb.co/CwSc54p"><img src="https://i.ibb.co/p1k7vN6/Screenshot-1.png" alt="Screenshot-1" border="0"></a>
 
 # Inputs
 As you can see in the [diagram](https://miro.com/app/board/o9J_lXORBkk=/), input can be found on update function of app class. You can change the inputs to whatever you want just change the char characters on update function.
