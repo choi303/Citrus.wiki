@@ -70,6 +70,85 @@ bool Graphics::SceneGraph(Camera3D cam3D)
 	return true;
 }
 ```
+Then [SceneGraph](https://github.com/choi303/Citrus/blob/main/Citrus/Graphics.cpp#L361) function called from [Render](https://github.com/choi303/Citrus/blob/main/Citrus/Graphics.cpp#L443) function in the same class.
+```c++
+void Graphics::Render()
+{
+	//render docking window
+	RenderDockingWindow();
+
+	//Particle(s) frame
+	mParticle.Frame(timer.GetMilisecondsElapsed());
+
+	//Shadow map pass from light view
+	ID3D11RenderTargetView* rtv[1] = { 0 };
+	pContext->OMSetRenderTargets(1, rtv, dsShadow->pDepthStencilView.Get());
+	dsShadow->Clear(pContext.Get());
+	GameObject::SetBackCull(true);
+	SceneGraph(pDirectLight->GetLightCamera());
+	GameObject::SetBackCull(false);
+
+	//Depth pass
+	rtDepth->BindAsTarget(pContext.Get(), dsDepth->pDepthStencilView.Get());
+	float col[4] = { 0,0,0,1 };
+	rtDepth->Clear(pContext.Get(), col);
+	dsDepth->Clear(pContext.Get());
+	GameObject::SetDepthBufferEnabled(TRUE);
+	SceneGraphSSR(cam3D);
+	GameObject::SetDepthBufferEnabled(FALSE);
+
+	//Random noise texture render
+	rtNoise->BindAsTarget(pContext.Get(), dsNoise->pDepthStencilView.Get());
+	dsNoise->Clear(pContext.Get());
+	SceneGraph(cam3D);
+
+	//High dynamic range render
+	rtHDR->BindAsTarget(pContext.Get(), dsHDR->pDepthStencilView.Get());
+	rtHDR->Clear(pContext.Get(), col);
+	dsHDR->Clear(pContext.Get());
+	SceneGraph(cam3D);
+
+	//Brightness render
+	rtBrightness->BindAsTarget(pContext.Get(), dsBrightness->pDepthStencilView.Get());
+	rtBrightness->Clear(pContext.Get(), col);
+	dsBrightness->Clear(pContext.Get());
+	pDirectLight->SetBrightnessRenderEnabled(TRUE);
+	SceneGraph(cam3D);
+	pDirectLight->SetBrightnessRenderEnabled(FALSE);
+
+	//Normals render
+	rtNormal->BindAsTarget(pContext.Get(), dsNormal->pDepthStencilView.Get());
+	rtNormal->Clear(pContext.Get(), col);
+	dsNormal->Clear(pContext.Get());
+	pDirectLight->SetNormalsEnabled(TRUE);
+	SceneGraphSSR(cam3D);
+	pDirectLight->SetNormalsEnabled(FALSE);
+
+	//Bloom render
+	rtBloom->BindAsTarget(pContext.Get(), dsBloom->pDepthStencilView.Get());
+	rtBloom->Clear(pContext.Get(), col);
+	dsBloom->Clear(pContext.Get());
+	FSQuad::SetBloomRenderEnabled(true);
+	quad->draw(pContext.Get(), cam3D);
+	FSQuad::SetBloomRenderEnabled(false);
+
+	UI::SetCanRendered(true);
+	
+	//Render scene as normally
+	rt->BindAsTarget(pContext.Get(), ds->pDepthStencilView.Get());
+	ds->Clear(pContext.Get());
+	if (*GameObject::GetWireframeEnabled())
+	{
+		pContext->OMSetRenderTargets(1u, pRtv.GetAddressOf(), pDSV.Get());
+		float bgColor[] = { 0.0f, 0.0f, 0.1f, 1.0f };
+		pContext->ClearRenderTargetView(pRtv.Get(), bgColor);
+		pContext->ClearDepthStencilView(pDSV.Get(), D3D11_CLEAR_DEPTH
+			| D3D11_CLEAR_STENCIL, 1.0f, 0);
+	}
+	SceneGraph(cam3D);
+}
+```
+
 # User Interface
 All user interface settings stroes in [UI](https://github.com/choi303/Citrus/blob/main/Citrus/UI.cpp) class. You can edit user interface settings in here. You can also check that on [diagram](https://miro.com/app/board/o9J_lXORBkk=/)
 ```c++
