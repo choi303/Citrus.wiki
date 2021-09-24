@@ -18,10 +18,12 @@ As you can see in the [diagram](https://miro.com/app/board/o9J_lXORBkk=/), input
 ```
 You can reach all virtual key codes on [microsoft site](https://docs.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes).
 - 'W-A-S-D' for movement
-- 'Left Shift' for 2x sprint
-- 'F' for for 1.5x sprint
-- 'C' for get point light position to camera position
-- 'Escape' for quit.
+- 'Left Shift' to 2x sprint
+- 'F' for to 1.5x sprint
+- 'Escape' to quit.
+- 'H' to hide UI.
+- 'V' to show UI.
+- Hold 'RMB' (Right Mouse Button) to turn camera.
 
 # Graphics
 All objects rendering in [graphics](https://github.com/choi303/Citrus/blob/main/Citrus/Graphics.cpp) class. Also pipeline initialize and adapter reader works in [graphics](https://github.com/choi303/Citrus/blob/main/Citrus/Graphics.cpp) class. You can also check that on [diagram](https://miro.com/app/board/o9J_lXORBkk=/)
